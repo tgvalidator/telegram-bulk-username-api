@@ -8,11 +8,13 @@ Upload a list of Telegram usernames and confirm which ones belong to real accoun
 - **Get an API key:** https://tgvalidator.com/register?utm_source=github&utm_medium=referral&utm_campaign=tgvalidator_telegram-bulk-username-api
 - **Pricing:** https://tgvalidator.com/pricing
 
+Use usernames for this file task. The CSV contains only `identifier` and `registered`. For a numeric Telegram user ID, see [ID to username](https://github.com/tgvalidator/telegram-id-to-username-api).
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Telegram Bulk Username Check | `tg_username_batch` | Bulk file task | Telegram username | https://tgvalidator.com/products/tg_username_batch |
+| Telegram Bulk Username Check | `tg_username_batch` | Bulk file task | Telegram username | https://tgvalidator.com/products/tg_username |
 
 ## Telegram Bulk Username Check (`tg_username_batch`)
 
@@ -102,10 +104,10 @@ curl "https://api.tgvalidator.com/api/v1/bulk-tasks/TASK_ID" \
 |---|---|
 | `40000` | Unsupported service type or conflicting request fields |
 | `40001` | Invalid JSON body |
-| `40002` | Invalid number |
+| `40002` | Invalid identifier |
 | `40100` | Missing or invalid API key |
 | `40200` | Insufficient balance |
-| `42200` | The number could not be determined at this time; no data, not charged |
+| `42200` | The identifier could not be determined at this time; no data, not charged |
 | `42900` | A usage quota is exhausted, or there are too many unfinished orders |
 | `42901` | All five in-flight slots are busy, or a multi check is already running; not charged, honor `Retry-After` |
 | `50303` | At capacity right now; not charged, retry after `Retry-After` seconds |
@@ -128,7 +130,7 @@ Every client reads the key from `TGVALIDATOR_API_KEY` and supports `MODE` = `bul
 | PHP | [`examples/php`](examples/php) | `php client.php` |
 | Shell / curl | [`examples/shell`](examples/shell) | `./client.sh` |
 
-`examples/usernames.txt` contains reserved example identifiers that only show the file format. Use your own authorized list.
+`examples/usernames.txt` contains illustrative usernames that only show the file format. Use your own authorized list.
 
 ## Frequently asked questions
 
@@ -152,4 +154,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by TG Validator.*
+*Last reviewed: 2026-12-14 · Maintained by TG Validator.*
